@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Map Explorer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="stylesheet" href="map.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>🗺️ Map Explorer</h1>
+    <p>Search, Draw & Analyze Land with Ease</p>
+  </header>
+
+  <main class="app-container">
+    <!-- Controls on the left -->
+    <aside class="controls-panel" id="sidebar">
+      <div class="control-group">
+        <h3>🔍 Location Search</h3>
+        <div class="search-container">
+          <input type="text" id="searchInput" class="search-input"
+            placeholder="Enter city, village, or PIN..."
+            onkeypress="handleSearchKeyPress(event)">
+          <button class="search-button" onclick="searchLocation()">
+            <span id="searchButtonText">Search</span>
+          </button>
+        </div>
+        <div id="searchResults" class="search-results"></div>
+      </div>
+
+      <div class="control-group">
+        <h3>✏️ Drawing Tools</h3>
+        <button class="button" onclick="startDrawing()">Start Drawing Polygon</button>
+        <button class="button success" onclick="finishDrawing()">Finish Drawing</button>
+        <button class="button warning" onclick="clearMap()">Clear All</button>
+      </div>
+
+      <div class="control-group">
+  <h3>🗂 Map Layers</h3>
+<select id="layerSelector" onchange="changeMapLayer()" class="select">
+  <option value="street">Street View</option>
+  <option value="satellite">Satellite View</option>
+  <option value="terrain">Terrain View</option>
+  <option value="hybrid">Hybrid View</option>
+</select>
+  <div id="layerInfo" class="small-text"></div>
+</div>
+
+
+      <div class="control-group">
+        <h3>💧 Soil Moisture</h3>
+        <button class="button info" onclick="analyzeMoisture()">Analyze Current Location</button>
+        <div id="moistureInfo"></div>
+      </div>
+
+      <div class="control-group">
+        <h3>📊 Land Information</h3>
+        <div id="landStats" class="stats">
+          <strong>Vertices:</strong> 0<br>
+          <strong>Area:</strong> 0 sq meters<br>
+          <strong>Perimeter:</strong> 0 meters
+        </div>
+      </div>
+
+      <div class="control-group">
+        <h3>📍 Vertex Coordinates</h3>
+        <div id="coordinatesDisplay" class="coordinates-display">
+          <div class="placeholder">Draw a polygon to see vertex coordinates</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Map on the right -->
+    <section class="map-section">
+      <div class="mode-indicator" id="modeIndicator">View Mode</div>
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <!-- FABs for mobile -->
+  <div class="fab-container">
+    <button class="fab" onclick="startDrawing()">➕</button>
+    <button class="fab" onclick="finishDrawing()">✅</button>
+    <button class="fab danger" onclick="clearMap()">🗑</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>
